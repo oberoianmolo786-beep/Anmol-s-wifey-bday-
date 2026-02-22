@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Wifey!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-pink: #ff758c;
+            --dark-pink: #ff7eb3;
+            --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #ffdde1, #ee9ca7);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            color: #444;
+        }
+
+        /* Floating Hearts Background */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10vh;
+            font-size: 20px;
+            color: #ff4d6d;
+            opacity: 0.8;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #d6336c;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: popIn 1s ease-out;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #666;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Question Card */
+        .card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 108, 0.2);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff758c;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #333;
+            min-height: 80px; /* Prevents jumping */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            border: none;
+            padding: 12px 30px;
+            color: white;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            80% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 480px) {
+            .header h1 { font-size: 2.8rem; }
+            .question-text { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Animation -->
+    <div class="heart-container" id="heartContainer"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Happie Bday Wifey! 🎂</h1>
+            <p>Manreet, aj special din hai, lekin har din with you is special. <br>Chalo, kuch questions answer karo! 😉</p>
+        </div>
+
+        <div class="card">
+            <div class="question-number" id="qNum">Question 1 / 15</div>
+            <div class="question-text" id="qText">Loading...</div>
+            <button class="btn" id="nextBtn" onclick="nextQuestion()">Next Question ❤️</button>
+        </div>
+
+        <div class="footer">
+            Made with ❤️ by Your Future Husband
+        </div>
+    </div>
+
+    <script>
+        /* --- JAVASCRIPT LOGIC --- */
+
+        // The 15 Pinglish Questions
+        const questions = [
+            "Jab pehli dafa mili thi, kya socha tha tune? Dil badhka ya jhuk gya? 😏",
+            "Wifey, mujhe kon si cheez mein sabse zyada paas karti hai? (Besharam mat sochna! 😜)",
+            "Itna pyar kyu hai mujhse? Kya meri aankhen itni khoobsurat hain? 🥰",
+            "Agar humari shadi ho jaye toh pehla trip kaha jayenge? ✈️",
+            "Kon sa nickname sabse zyada pasand hai? 'Baby', 'Jaan' ya 'Mere Wifey'? 😘",
+            "Mujhe dekh ke kya lagta hai? (Sirf sach batao, even if it's 'Ye pagal kyu hai') 😂",
+            "Favorite memory humari konsi hai? Wo waqt yaad kar ke mujhe bhi batao! 🌟",
+            "Agar maine kuch galat kardiya, toh muje kaise maatungi? (Softly please 🥺)",
+            "Kya tum mujhe kabhi chhodogi? (Zaroori sawaal hai!) 💍",
+            "Humari first kiss kab hogi? (Agar ho chuki hai, toh woh din yaad karo! 😳)",
+            "10 saal baad hum kaha honge? Ghar baithke chai piyenge ya private island pe? 🏝️",
+            "Mera kon sa hissa sabse zyada pasand hai? (Hehe, pata hai main kaisa hoon) 😏",
+            "Agar main ek din king banjayon toh kya karoge? (Queen banogi zaroor!) 👑",
+            "Ek baat batao, tumhe pata hai tum duniya ki sabse lucky kon hai? (Ans: Jo mujhse pyar karti hai) 😎",
+            "Last question: Kya tum mujhe ek aur saal tolerate karogi? (Mere saath raho forever!) 🥺❤️"
+        ];
+
+        let currentIndex = 0;
+        const qText = document.getElementById('qText');
+        const qNum = document.getElementById('qNum');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Initialize first question
+        window.onload = () => {
+            updateCard();
+            createHearts();
+        };
+
+        function nextQuestion() {
+            currentIndex++;
+            if (currentIndex < questions.length) {
+                updateCard();
+            } else {
+                // End of questions
+                qNum.innerText = "Done! 🎉";
+                qText.innerHTML = "That's it wifey! <br> I love you more than words can say. <br> Happy Birthday! 🥳❤️";
+                nextBtn.innerText = "Start Again 🔄";
+                nextBtn.setAttribute('onclick', 'resetQuiz()');
+            }
+        }
+
+        function updateCard() {
+            // Add fade effect
+            qText.classList.remove('fade-in');
+            void qText.offsetWidth; // Trigger reflow
+            qText.classList.add('fade-in');
+
+            qText.innerText = questions[currentIndex];
+            qNum.innerText = `Question ${currentIndex + 1} / ${questions.length}`;
+        }
+
+        function resetQuiz() {
+            currentIndex = 0;
+            nextBtn.innerText = "Next Question ❤️";
+            nextBtn.setAttribute('onclick', 'nextQuestion()');
+            updateCard();
+        }
+
+        // Heart Animation Logic
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            const heartCount = 30; // Number of hearts
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤️';
+                
+                // Random positioning and timing
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's'; // Between 4s and 7s
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 15) + 'px'; // Random size
+                
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
